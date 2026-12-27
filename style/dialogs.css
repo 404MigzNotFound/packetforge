@@ -66,3 +66,21 @@ dialog input,dialog textarea{font-weight:500}
 .mission.current{box-shadow:inset 3px 0 var(--mint)}
 .mission em{font-size:10px;padding:4px 6px;border-radius:10px;background:var(--soft);text-align:center}
 .device-head{background:var(--inset);border:1px solid var(--line);padding:6px 15px;border-radius:12px}
+
+/* Keep route labels legible in both instrument themes, even on narrow screens. */
+.diagnosis,.study-next{padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.diagnosis{margin-top:0}
+.diagnosis ol{list-style:none;padding:0;margin:12px 0}
+.diagnosis li{display:grid;position:relative;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:13px;overflow-wrap:anywhere}
+.diagnosis li+li:before{content:"";position:absolute;top:-6px;left:15px;height:12px;border-left:2px dotted var(--sub)}
+.diagnosis img{width:32px;height:32px}
+.diagnosis small{display:block;color:var(--sub)}
+.diagnosis strong,.diagnosis summary{color:var(--mint);font-weight:700;font-size:12px}
+.diagnosis .halt strong{color:var(--hot)}
+.diagnosis .missed strong{color:var(--sub)}
+.diagnosis .missed img{filter:grayscale(1);opacity:.55}
+.diagnosis summary{cursor:pointer}
+.study-next{display:grid;width:100%;height:auto;text-align:left;gap:4px;white-space:normal;color:var(--text);line-height:1.45}
+.study-next:hover,.study-next:focus-visible{border-color:var(--mint)}
+.study-next small{color:var(--mint);font-weight:700}
+.study-next span{color:var(--sub);font-weight:500}

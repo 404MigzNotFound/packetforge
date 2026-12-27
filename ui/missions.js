@@ -27,6 +27,9 @@ export function scenarioTabs(cert) {
 
 export function catalog(app,waves) {
   const {sim}=app,local=localResults()
+  const next=missions.find(m=>!local[m.id])
+  const prompt=next?'<button class="study-next" id="study-next"><small>Recommended practice · '+next.cert+'</small><strong>'+next.short+' →</strong><span>'+next.brief+'</span></button>':
+    '<p>All six missions complete. Replay a mission to improve your own time.</p>'
   const entries=missions.map(m=>{
     const r=local[m.id],shared=sim.net.progress?.[m.id]
     return '<button class="mission cert-entry '+(sim.mode===m?'current':'')+'" data-mission="'+m.id+'">'+
@@ -34,9 +37,10 @@ export function catalog(app,waves) {
       '<span class="cert-meta">'+tag(m)+(r?medal(r):'')+(shared&&shared.ms!==r?.ms?'<small>Shared</small>'+medal(shared):'')+
       '</span></span>'+icon('right',16)+'</button>'
   }).join('')
-  show('Scenarios','target',scenarioTabs(true)+'<div id="cert-list">'+entries+'</div>'+
+  show('Scenarios','target',scenarioTabs(true)+prompt+'<div id="cert-list">'+entries+'</div>'+
     '<footer><small>'+Object.keys(local).length+' / 6 earned here</small>'+
     (sim.puzzle?'<button class="metal" id="leave-mission">Back to sandbox</button>':'')+'</footer>')
+  if(next) $('study-next').onclick=()=>preview(app,next,()=>catalog(app,waves))
   $('waves-tab').onclick=waves
   $('cert-list').onclick=e=>{
     const entry=e.target.closest('[data-mission]')
